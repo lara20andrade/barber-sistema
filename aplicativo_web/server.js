@@ -1,12 +1,17 @@
 const express = require('express')
-
+const router = require('./mvc/routes/config')
 class Server
 {
     app
+    port
 
-    constructor()
+    constructor(port)
     {
        this.app = express()
+       this.app = port
+       this.app.use(router)
+       this.app.set("view engine", "ejs")
+       this.app
     }
 
 listen()
